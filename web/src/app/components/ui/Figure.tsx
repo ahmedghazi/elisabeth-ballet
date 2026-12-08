@@ -1,6 +1,6 @@
 import website from "@/app/config/website";
 import { urlFor } from "@/app/utils/sanity-utils";
-import Image from "next/image";
+import Image, { ImageLoaderProps } from "next/image";
 import React, { useState } from "react";
 import { SanityImageAsset } from "sanity-codegen";
 
@@ -27,6 +27,7 @@ const Figure = ({ asset, width = 1000, alt = website.title }: Props) => {
       }}>
       <Image
         src={urlFor(asset, width)}
+        loader={({ width: w }: ImageLoaderProps) => urlFor(asset, w)}
         width={asset?.metadata?.dimensions.width || width}
         height={asset?.metadata?.dimensions.height || width}
         alt={alt || ""}
